@@ -1,0 +1,161 @@
+User created: {
+  "creationTime" : "2024-03-26T02:00:22.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/IP75XAko6B-4xE6XN3QL3dGT-DM\"",
+  "id" : "106365723381102687122",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "BPtOg",
+    "givenName" : "lkphc"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "lkphc.BPtOg@event.revengeserver.com"
+}
+User created: {
+  "creationTime" : "2024-03-26T02:00:22.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/kZIBCf-71DiuzbHgCaFPJdhmVVs\"",
+  "id" : "108649079505654307171",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "Sqgnb",
+    "givenName" : "KHOnl"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "KHOnl.Sqgnb@event.revengeserver.com"
+}
+User created: {
+  "creationTime" : "2024-03-26T02:00:22.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/U_-2aHQoUB5DNiAtRJUIbxWfF_Y\"",
+  "id" : "112472741512013557435",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "IDeHw",
+    "givenName" : "keIPA"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "keIPA.IDeHw@event.revengeserver.com"
+}
+User created: {
+  "creationTime" : "2024-03-26T02:00:22.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/dcrd6MTNIDcCWWbl89_RiRt0nSA\"",
+  "id" : "106730458293407184192",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "kHgxX",
+    "givenName" : "cRYbG"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "cRYbG.kHgxX@event.revengeserver.com"
+}
+User created: {
+  "creationTime" : "2024-03-26T02:00:22.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/5l5g90X5gFjG5AlZjfne8BDMMdk\"",
+  "id" : "109175177238644834869",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "GNesf",
+    "givenName" : "ccbzy"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "ccbzy.GNesf@event.revengeserver.com"
+}
+User created: {
+  "creationTime" : "2024-03-26T02:00:22.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/3KIoR_31MqDJHN5gDACxVD4iyLQ\"",
+  "id" : "109237354169087263825",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "JmlzD",
+    "givenName" : "ZeGGQ"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "ZeGGQ.JmlzD@event.revengeserver.com"
+}
+User created: {
+  "creationTime" : "2024-03-26T02:00:22.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/waugHzLBRe1FV_LpbYLlJrM3Hi8\"",
+  "id" : "106660974424664199063",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "fuApO",
+    "givenName" : "gtkbY"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "gtkbY.fuApO@event.revengeserver.com"
+}
+User created: {
+  "creationTime" : "2024-03-26T02:00:22.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/zsYDi1lV579OmHO_ZIBYOknrh_o\"",
+  "id" : "117678595116883015416",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "EQahN",
+    "givenName" : "YSFgG"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "YSFgG.EQahN@event.revengeserver.com"
+}
+User created: {
+  "creationTime" : "2024-03-26T02:00:22.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/5mSVr6siHKDFbBTFgSF2Ry3WRGU\"",
+  "id" : "109866063533238286809",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "gsMOx",
+    "givenName" : "vHAqA"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "vHAqA.gsMOx@event.revengeserver.com"
+}
+User created: {
+  "creationTime" : "2024-03-26T02:00:22.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/W3ZTwmM68CkJFfXwk0JIMHqF8cY\"",
+  "id" : "101632381303389544820",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "jwlVV",
+    "givenName" : "uVFCT"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "uVFCT.jwlVV@event.revengeserver.com"
+}
+{"httpStatus":200,"message":"Users Gsuite created successfully !","timestamp":"2024-03-26 03:00:23"}

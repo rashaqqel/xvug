@@ -1,0 +1,161 @@
+User created: {
+  "creationTime" : "2024-03-24T23:35:25.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/z4fGJzxwTh2I3xcpjK4DbvRdYEI\"",
+  "id" : "106435926972490445985",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "XWvzk",
+    "givenName" : "gzOXA"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "gzOXA.XWvzk@jkjlkoljij.drdho.shop"
+}
+User created: {
+  "creationTime" : "2024-03-24T23:35:25.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/3exXWA7V_GY_AW_lNx7Y5lwMCLY\"",
+  "id" : "108707056343541180829",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "iOPja",
+    "givenName" : "phXcB"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "phXcB.iOPja@jkjlkoljij.drdho.shop"
+}
+User created: {
+  "creationTime" : "2024-03-24T23:35:25.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/BtI-zsVJCPmTtW1b-xxV92MeIe8\"",
+  "id" : "114433093736926137951",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "bTOeb",
+    "givenName" : "Xzuyg"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "Xzuyg.bTOeb@jkjlkoljij.drdho.shop"
+}
+User created: {
+  "creationTime" : "2024-03-24T23:35:25.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/g3LCQBBVdinPp1reoCCSnIKlBGw\"",
+  "id" : "111768903184382749069",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "WlQBq",
+    "givenName" : "Ymwtd"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "Ymwtd.WlQBq@jkjlkoljij.drdho.shop"
+}
+User created: {
+  "creationTime" : "2024-03-24T23:35:25.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/JyfTmysYN5WLCHhJ2_elLNKMBf8\"",
+  "id" : "102463264690871312796",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "krIsQ",
+    "givenName" : "jhFEz"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "jhFEz.krIsQ@jkjlkoljij.drdho.shop"
+}
+User created: {
+  "creationTime" : "2024-03-24T23:35:25.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/i3DubSczNCbrg6JZA_YG7QZej3E\"",
+  "id" : "105991579111765165627",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "sQgND",
+    "givenName" : "KQMLT"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "KQMLT.sQgND@jkjlkoljij.drdho.shop"
+}
+User created: {
+  "creationTime" : "2024-03-24T23:35:25.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/-v0_epnZnKJCFMg-X45t-c9jSvo\"",
+  "id" : "111962213842427088580",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "NoiKq",
+    "givenName" : "lNzeK"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "lNzeK.NoiKq@jkjlkoljij.drdho.shop"
+}
+User created: {
+  "creationTime" : "2024-03-24T23:35:25.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/bdUeM0l1WP6qGZIJilkqTYdE5Xc\"",
+  "id" : "117173136847501458880",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "yPmqp",
+    "givenName" : "zwCCj"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "zwCCj.yPmqp@jkjlkoljij.drdho.shop"
+}
+User created: {
+  "creationTime" : "2024-03-24T23:35:25.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/bclKAdfil1in5vzyMQbcQvVEcjg\"",
+  "id" : "104282608660956064314",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "YmPRI",
+    "givenName" : "TYEqk"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "TYEqk.YmPRI@jkjlkoljij.drdho.shop"
+}
+User created: {
+  "creationTime" : "2024-03-24T23:35:25.000Z",
+  "customerId" : "C03ipttya",
+  "etag" : "\"WK9tybb2TgVN-FukjV5Q7sjTXQHDeuZZ70913_bjogQ/pUvmATTgM5Zdf43OwC5oJ4ULu3o\"",
+  "id" : "116792863009277996810",
+  "isAdmin" : false,
+  "isDelegatedAdmin" : false,
+  "isMailboxSetup" : false,
+  "kind" : "admin#directory#user",
+  "name" : {
+    "familyName" : "oltsA",
+    "givenName" : "LoVLb"
+  },
+  "orgUnitPath" : "/",
+  "primaryEmail" : "LoVLb.oltsA@jkjlkoljij.drdho.shop"
+}
+{"httpStatus":200,"message":"Users Gsuite created successfully !","timestamp":"2024-03-25 00:35:26"}
