@@ -1,0 +1,122 @@
+<div class="portlet light bordered">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="icon-list font-dark"></i>
+            <span class="caption-subject font-dark uppercase">Manager Azure Accounts Processes</span>
+        </div>
+    </div>
+    <div class="portlet-body form">
+        <form id="azure-accounts-form" action="{echo $app['base_url']}/azure-accounts/processes.html" class="horizontal-form validate" method="POST">
+            <div class="form-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Azure Accounts</label>
+                            <select id="azure-accounts" class="form-control bs-select" data-actions-box="true" data-live-search="true" multiple data-required="true"> 
+                                {if(isset($accounts) && count($accounts)>0)}
+                                    {foreach $row in $accounts}
+                                        <option value="{echo $row['id']}">{echo $row['name']}</option>
+                                    {/foreach}
+                                {/if}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">Regions</label>
+                            <select id="azure-regions" class="form-control bs-select" title="Select Regions ..." data-actions-box="true" data-live-search="true" multiple data-required="true">
+                                {if(isset($regions) && count($regions)>0)}
+                                    {foreach $row in $regions}
+                                        <option value="{echo $row['id']}">{echo $row['name']}</option>
+                                    {/foreach}
+                                {/if}
+                            </select>
+                        </div> 
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Process Type</label>
+                            <select id="azure-process-type" title="Select a Process Type ..." class="form-control bs-select" data-required="true" data-validation-message="Process Type is Required !">
+                                <option value="start-auto-restarts">Start Auto Restarts</option>
+                                <option value="start-change-ips">Start Change Ips</option>
+                                <option value="start-change-ips-rdns">Start Change Ips & RDNS</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">Process Delay Value</label>
+                            <input id="azure-process-time-value" type="text" class="form-control input-number" value="10">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">Process Delay Unit</label>
+                            <select id="azure-process-time-unit" title="Select a Process Unit ..." class="form-control bs-select">
+                                <option value="seconds">Seconds</option>
+                                <option value="minutes" selected>Minutes</option>
+                                <option value="hours">Hours</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-actions right">
+                <a href="javascript:;" class="btn btn-outline dark start-azure-process pull-right" style="margin-top: 6px"><i class="fa fa-terminal"></i> Execute</a>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="portlet light portlet-fit portlet-datatable bordered  ">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="icon-list font-dark"></i>
+            <span class="caption-subject font-dark uppercase">Azure Accounts Processes</span>
+        </div>
+        <div class="actions">
+        </div>
+    </div>
+    <div class="portlet-body">
+        <div class="table-container">
+            <div class="table-actions-wrapper">
+                <button class="btn btn-outline btn-sm dark reactivate-azure-process"><i class="fa fa-play"></i> Reactivate Process</button>
+                <button class="btn btn-outline btn-sm red stop-azure-process"><i class="fa fa-stop"></i> Stop Process</button>
+                <button class="btn btn-outline btn-sm red table-group-action-submit" data-table-group-action="delete"><i class="fa fa-close"></i> Delete</button>
+            </div>
+            <table class="table table-striped table-bordered table-hover table-checkable data-ajax-list" id="azure-processes" action="{echo $app['base_url']}/azure-accounts/get-processes.html">
+                <thead>
+                    <tr role="row" class="heading">
+                        <th width="2%">
+                            <label class="mt-checkbox mt-checkbox-single mt-checkbox-outline">
+                                <input type="checkbox" class="group-checkable" data-set="#azure-processes .checkboxes" />
+                                <span></span>
+                            </label>
+                        </th>
+                        <th width="5%">Id</th>
+                        {echo $columns}
+                        <th width="2%"> 
+                        </th>
+                    </tr>
+                    <tr role="row" class="filter">
+                        <td>
+                            <div class="margin-bottom-5" style="text-align: center;padding-top:8px;">
+                                <a class="font-red filter-cancel margin-bottom"><i class="fa fa-eraser" style="font-size:13px"></i></a>
+                            </div>
+                        </td>
+                        <td><input type="text" class="form-control form-filter input-sm" name="id"></td>
+                        {echo $filters}
+                        <td>
+                            <div class="margin-bottom-5" style="text-align: center;padding-top:8px;">
+                                <a class="font-dark filter-submit margin-bottom"><i class="fa fa-filter" style="font-size:13px"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                </thead>
+                <tbody> 
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{include includes/modals/process_regions.html}

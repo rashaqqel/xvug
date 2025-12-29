@@ -1,0 +1,139 @@
+<div class="portlet light bordered">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="icon-list font-dark"></i>
+            <span class="caption-subject font-dark uppercase">Create AWS S3 Links</span>
+        </div>
+    </div>
+    <div class="portlet-body form">
+        <form id="domains-form" action="{echo $app['base_url']}/tools/awss3-links.html" class="horizontal-form" method="POST" enctype="multipart/form-data">
+            <div class="form-body">
+                <div class="row">
+					<div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label full-width">
+                                AWS Accounts
+                                <a class="pull-right tooltips bs-deselect-all" data-container="body" data-placement="top" data-original-title="Clear Selections"  href="javascript:;" style="margin-left: 15px;margin-right: 5px;color :#525e64;"><i class="fa fa-remove"></i></a>
+                                <a class="pull-right tooltips bs-search-all" data-container="body" data-placement="top" data-original-title="Multi Search Selections"  href="javascript:;" style="margin-left: 15px;margin-right: 5px;color :#525e64;"><i class="fa fa-search"></i></a>
+                            </label>
+                            <select id="aws-account" name="aws-account-id" class="form-control bs-select" title="Select AWS Accounts ..." data-live-search="true">
+                                {if(isset($awsAccounts) && count($awsAccounts)>0)}
+                                    {foreach $awsAccount in $awsAccounts}                         
+                                        <option value="{echo $awsAccount['id']}">{echo $awsAccount['name']}</option>
+                                    {/foreach}
+                                {/if}
+                            </select> 
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label full-width">
+                                Affiliate Networks
+                                <a class="pull-right tooltips bs-deselect-all" data-container="body" data-placement="top" data-original-title="Clear Selections"  href="javascript:;" style="margin-left: 15px;margin-right: 5px;color :#525e64;"><i class="fa fa-remove"></i></a>
+                                <a class="pull-right tooltips bs-search-all" data-container="body" data-placement="top" data-original-title="Multi Search Selections"  href="javascript:;" style="margin-left: 15px;margin-right: 5px;color :#525e64;"><i class="fa fa-search"></i></a>
+                            </label>
+                            <select id="affiliate-networks" name="affiliate-network-id" class="form-control bs-select" title="Select Affiliate Network ..." data-live-search="true">
+                                {if(isset($affiliateNetworks) && count($affiliateNetworks)>0)}
+                                    {foreach $affiliateNetwork in $affiliateNetworks}                         
+                                        <option value="{echo $affiliateNetwork['id']}">{echo $affiliateNetwork['name']}</option>
+                                    {/foreach}
+                                {/if}
+                            </select> 
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label full-width">Offers</label>
+                            <select id="offers" name="offer-id" class="form-control bs-select" title="Select Offer ..." data-live-search="true">  
+                            </select> 
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="control-label full-width">Regions</label>
+                        <select id="regions" name="region" class="form-control bs-select" data-required="true" data-validation-message="Region is Required !" title="Select a Region ..." data-live-search="true"> 
+                            <option value="us-east-1" selected>US East (N. Virginia)</option>
+							<option value="us-east-2">US East (Ohio)</option>
+							<option value="us-west-1">US West (N. California)</option>
+							<option value="us-west-2">US West (Oregon)</option>
+							<option value="ap-east-1">Asia Pacific (Hong Kong)</option>
+							<option value="ap-south-1">Asia Pacific (Mumbai)</option>
+							<option value="ap-northeast-2">Asia Pacific (Seoul)</option>
+							<option value="ap-southeast-1">Asia Pacific (Singapore)</option>
+							<option value="ap-southeast-2">Asia Pacific (Sydney)</option>
+							<option value="ap-northeast-1">Asia Pacific (Tokyo)</option>
+							<option value="ca-central-1">Canada (Central)</option>
+							<option value="eu-central-1">EU (Frankfurt)</option>
+							<option value="eu-west-1">EU (Ireland)</option>
+							<option value="eu-west-2">EU (London)</option>
+							<option value="eu-west-3">EU (Paris)</option>
+							<option value="eu-north-1">EU (Stockholm)</option>
+							<option value="me-south-1">Middle East (Bahrain)</option>
+							<option value="sa-east-1">South America (São Paulo)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Domain</label>
+                            <input type="text" class="form-control"  name="domain" data-required="true" data-validation-message="Domain is Required !" placeholder="Enter Domain">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Bucket Name</label>
+                            <input type="text" class="form-control"  name="bucket-name" data-required="true" data-validation-message="Bucket Name is Required !"  placeholder="Enter Bucket Name">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Redirect File Name</label>
+                            <input type="text" class="form-control"  name="redirect-file-name" data-required="true" data-validation-message="Redirect File Name is Required !"  placeholder="Enter Redirect File Name">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <h4 class="caption">Images</h4>
+                        <div class="form-group mt-repeater">
+                            <div data-repeater-list="images">
+                                <div data-repeater-item class="mt-repeater-item">
+                                    <div class="row mt-repeater-row">
+                                        <div class="col-md-11">
+                                            <div class="form-group">
+                                                <label class="control-label">Image File</label>
+                                                <br/>
+                                                <div class="fileinput fileinput-new" data-provides="fileinput">
+                                                    <span class="btn btn-outline dark btn-file">
+                                                        <span class="fileinput-new"> Select Image File </span>
+                                                        <span class="fileinput-exists"> Change </span>
+                                                        <input type="file" name="image"> 
+                                                    </span>
+                                                    <span class="fileinput-filename"> </span> &nbsp;
+                                                    <a href="javascript:;" class="close fileinput-exists" data-dismiss="fileinput"> </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <a href="javascript:;" data-repeater-delete class="btn btn-outline btn-danger mt-repeater-delete pull-right"><i class="fa fa-close"></i></a>
+                                        </div> 
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="javascript:;" data-repeater-create class="btn btn-outline btn-info mt-repeater-add"><i class="fa fa-plus"></i> Add Image</a>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="form-group">
+                            <label class="control-label">Results</label>
+                            <textarea id="log-result" class="form-control" style="height: 500px !important;background: #333;color: #fff;font-family: monospace" spellcheck="false">{echo $results}</textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions right">
+                    <button type="submit" class="btn btn-outline dark submit-loading"><i class="fa fa-globe"></i> Create Link</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

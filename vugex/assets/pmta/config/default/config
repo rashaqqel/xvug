@@ -1,0 +1,17 @@
+#
+# @app iResponse Application 
+# @author iResponse Dev Team
+# @date 2022
+# @name config
+# @description PowerMTA main config file
+#
+
+#
+# Parameters section
+#
+include /etc/pmta/parameters/*.conf
+
+#
+# vmtas config
+#
+include /etc/pmta/vmtas/*.conf

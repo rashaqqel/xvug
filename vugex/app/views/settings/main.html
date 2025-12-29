@@ -1,0 +1,307 @@
+<div class="portlet light bordered"> 
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="icon-equalizer font-dark"></i>
+            <span class="caption-subject font-dark uppercase">Application Settings</span>
+        </div>
+    </div>
+    <div class="portlet-body form">
+        <!-- BEGIN FORM-->
+        <form action="{echo $app['base_url']}/settings.html" class="horizontal-form validate" method="POST">
+            <div class="form-body">
+                <h4 class="caption"> General Settings</h4>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Company Name</label>
+                            <input type="text" name="company" data-required="true" data-validation-message="Company Name is Required !" class="form-control" value="{echo htmlspecialchars($app['company'])}">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Application Name</label>
+                            <input type="text" name="name" class="form-control" data-required="true" data-validation-message="Application Name is Required !" value="{echo htmlspecialchars($app['name'])}">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group"> 
+                            <label class="control-label">Application Version</label>
+                            <input type="text" name="version" class="form-control" data-required="true" data-validation-message="Application Version is Required !" value="{echo htmlspecialchars($app['version'])}">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">Page Open Behavious</label>
+                            <select class="form-control bs-select" title="Select a Behaviour ..." data-live-search="true" name="new-tab-open"> 
+                                <option value="same" {if($app['new_tab_open'] == 'same')} selected {/if}>Open In Same Tab</option>
+                                <option value="new" {if($app['new_tab_open'] == 'new')} selected {/if}>Open In New Tab</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">Menu Behaviour</label>
+                            <select class="form-control bs-select" title="Select a Behaviour ..." data-live-search="true" name="sidebar-behaviour"> 
+                                <option value="closed" {if($app['sidebar_behaviour'] == 'closed')} selected {/if}>Closed</option>
+                                <option value="expended" {if($app['sidebar_behaviour'] == 'expended')} selected {/if}>Expended</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <h4 class="caption"> Application Settings</h4>
+                <div class="row">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label full-width">
+                                Upload Center Server
+                                <a class="pull-right tooltips bs-deselect-all" data-container="body" data-placement="top" data-original-title="Clear Selections"  href="javascript:;" style="margin-left: 15px;margin-right: 5px;color :#525e64;"><i class="fa fa-remove"></i></a>
+                            </label>
+                            <select class="form-control bs-select" title="Select a Server ..." data-live-search="true" name="upload-center-id"> 
+                                {if(isset($servers) && count($servers)>0)}
+                                    {foreach $row in $servers}
+                                        <option value="{echo $row['id']}" {if($app['upload_center_id'] == $row['id'])} selected {/if}>{echo '(' . $row['provider_name'] . ') ' .  $row['name']}</option>
+                                    {/foreach}
+                                {/if}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label full-width">
+                                WebMail Server
+                                <a class="pull-right tooltips bs-deselect-all" data-container="body" data-placement="top" data-original-title="Clear Selections"  href="javascript:;" style="margin-left: 15px;margin-right: 5px;color :#525e64;"><i class="fa fa-remove"></i></a>
+                            </label>
+                            <select class="form-control bs-select" title="Select a Server ..." data-live-search="true" name="webmail-server-id"> 
+                                {if(isset($servers) && count($servers)>0)}
+                                    {foreach $row in $servers}
+                                        <option value="{echo $row['id']}" {if($app['webmail_server_id'] == $row['id'])} selected {/if}>{echo '(' . $row['provider_name'] . ') ' .  $row['name']}</option>
+                                    {/foreach}
+                                {/if}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">Suppression Interval</label>
+                            <select class="form-control bs-select" title="Select a Timer ..." data-live-search="true" name="suppression-timer"> 
+                                <option value="1" {if($app['suppression_timer'] == '1')} selected {/if}>1 Day</option>
+                                <option value="5" {if($app['suppression_timer'] == '5')} selected {/if}>5 Days</option>
+                                <option value="7" {if($app['suppression_timer'] == '7')} selected {/if}>7 Days</option>
+                                <option value="10" {if($app['suppression_timer'] == '10')} selected {/if}>10 Days</option>
+                                <option value="15" {if($app['suppression_timer'] == '15')} selected {/if}>15 Days</option>
+                                <option value="20" {if($app['suppression_timer'] == '20')} selected {/if}>20 Days</option>
+                                <option value="30" {if($app['suppression_timer'] == '30')} selected {/if}>30 Days</option>
+                                
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Tracking Encryption Key ( 64 Chars )</label>
+                            <input type="text" name="tracking-enc-key" class="form-control" data-required="true" data-validation-message="Tracking Encryption Key is Required !" value="{echo htmlspecialchars($app['tracking_enc_key'])}">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">Azure Change Behaviour</label>
+                            <select class="form-control bs-select" title="Select a behaviour ..." data-live-search="true" name="azure-change-ips-callback"> 
+                                <option value="none" {if($app['azure_change_ips_callback'] == 'none')} selected {/if}>No Action</option>
+                                <option value="pause-resume" {if($app['azure_change_ips_callback'] == 'pause-resume')} selected {/if}>Pause/Resume Queues</option>
+                                <option value="schedule" {if($app['azure_change_ips_callback'] == 'schedule')} selected {/if}>Schedule Queues</option>
+                                <option value="restart" {if($app['azure_change_ips_callback'] == 'restart')} selected {/if}>Restart PMTA</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <h4 class="caption"> Tracking & Statistics Settings</h4>
+                <div class="row">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">IP API Token</label>
+                            <input type="text" name="ip-api-token" class="form-control" value="{echo $app['ip_api_token']}">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">Block Bots</label>
+                            <select class="form-control bs-select" title="Select a Bots Check Mode ..." name="tracking-bots-block"> 
+                                <option value="true" {if($app['tracking_bots_block'] == 'true')} selected {/if}>Enabled</option>
+                                <option value="false" {if($app['tracking_bots_block'] == 'false')} selected {/if}>Disabled</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">Block Proxies</label>
+                            <select class="form-control bs-select" title="Select a Proxies Check Mode ..." name="tracking-proxies-block"> 
+                                <option value="true" {if($app['tracking_proxies_block'] == 'true')} selected {/if}>Enabled</option>
+                                <option value="false" {if($app['tracking_proxies_block'] == 'false')} selected {/if}>Disabled</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">Block Hosting</label>
+                            <select class="form-control bs-select" title="Select a Hosting Check Mode ..." name="tracking-hosting-block"> 
+                                <option value="true" {if($app['tracking_hosting_block'] == 'true')} selected {/if}>Enabled</option>
+                                <option value="false" {if($app['tracking_hosting_block'] == 'false')} selected {/if}>Disabled</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2"> 
+                        <div class="form-group">
+                            <label class="control-label">Check Offer Countries</label>
+                            <select class="form-control bs-select" title="Select a Offers Check Mode ..." name="tracking-offers-block"> 
+                                <option value="true" {if($app['tracking_offers_block'] == 'true')} selected {/if}>Enabled</option>
+                                <option value="false" {if($app['tracking_offers_block'] == 'false')} selected {/if}>Disabled</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <h4 class="caption"> Token Settings</h4>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Optizmo Token</label>
+                            <input type="text" name="optizmo-token" class="form-control" value="{echo $app['optizmo_token']}">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Bitly Token</label>
+                            <input type="text" name="bit-api-token" class="form-control" value="{echo $app['bit_shortlinks_token']}">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">SSL Email</label>
+                            <input type="text" name="ssl-email" class="form-control" value="{echo $app['ssl_email']}">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">G-Cloud Bucket Size</label>
+                            <input type="text" name="gcloud-bucket-size" class="form-control input-number" value="{echo $app['gcloud_bucket_size']}">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">G-Cloud Object Size</label>
+                            <input type="text" name="gcloud-object-size" class="form-control input-number" value="{echo $app['gcloud_object_size']}">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">OVH API Username</label>
+                            <input type="text" name="ovh-username" class="form-control" value="{echo $app['ovh_username']}">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">OVH API Password</label>
+                            <input type="text" name="ovh-password" class="form-control" value="{echo $app['ovh_password']}">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Azure Storage API Name</label>
+                            <input type="text" name="azure-storage-name" class="form-control" value="{echo $app['azure_storage_name']}">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Azure Storage API Key</label>
+                            <input type="text" name="azure-storage-key" class="form-control" value="{echo $app['azure_storage_key']}">
+                        </div>
+                    </div>
+                </div>
+                <h4 class="caption"> Production Settings</h4>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="row">
+                            <div class="col-md-8"> 
+                                <div class="form-group">
+                                    <label class="control-label">PMTA Version</label>
+                                    <select class="form-control bs-select" title="Select a pmta version ..." data-live-search="true" name="pmta-version"> 
+                                        <option value="pmta40" {if($app['pmta_version'] == 'pmta40')} selected {/if}>Power MTA 4.0r8</option>
+                                        <option value="pmta45" {if($app['pmta_version'] == 'pmta45')} selected {/if}>Power MTA 4.5r11</option>
+                                        <option value="pmta50" {if($app['pmta_version'] == 'pmta50')} selected {/if}>Power MTA 5.0r3</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label">PMTA Port</label>
+                                    <input type="text" name="pmta-http-port" class="form-control" data-required="true" data-validation-message="PowerMta Http Port is Required !" value="{echo $app['pmta_http_port']}">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label">Pmta Firewall Ips/Domains</label>
+                                    <textarea type="text" name="pmta-firewall-ips-domains" class="form-control" style="height: 200px;" wrap="off">{echo $app['pmta_firewall_ips_domains']}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Default MTA Header</label>
+                            <textarea type="text" name="mta-header" class="form-control" style="height: 265px;" wrap="off">{echo $mtaHeader}</textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Default SMTP Header</label>
+                            <textarea type="text" name="smtp-header" class="form-control" style="height: 265px;" wrap="off">{echo $smtpHeader}</textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Google Cloud Certificate File ( Click <a href="https://console.cloud.google.com/apis/credentials/serviceaccountkey"target="__blank" class="dark">here</a> to generate it )</label>
+                            <textarea type="text" name="gcloud-cert" class="form-control" style="height: 265px;" wrap="off">{echo $gcloudCert}</textarea>
+                        </div>
+                    </div>
+                </div>
+				<h4 class="caption"> Firewall Settings</h4>
+				<div class="row">
+					<div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="form-group">
+                                    <label class="control-label">Type Firewall</label>
+                                    <select class="form-control bs-select" title="Select a Config Type ..." data-live-search="true" name="app-allowed-firewall"> 
+                                        <option value="none" {if($app['app_allowed_firewall'] == 'none')} selected {/if}>None</option>
+                                        <option value="direct_ips" {if($app['app_allowed_firewall'] == 'direct_ips')} selected {/if}>Direct Ips</option>
+                                        <option value="dynamic_dns" {if($app['app_allowed_firewall'] == 'dynamic_dns')} selected {/if}>Dynamic Dns</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label">Direct Ips or Dynamic Dns</label>
+                                    <textarea type="text" name="app-firewall-ips-domains" class="form-control" style="height: 200px;" wrap="off">{echo $app['app_firewall_ips_domains']}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">Default Gsuite Header</label>
+                            <textarea type="text" name="gsuite-header" class="form-control" style="height: 265px;" wrap="off">{echo $gsuiteHeader}</textarea>
+                        </div>
+                    </div>
+				</div>
+            </div>
+            <div class="form-actions right">
+                <button type="submit" class="btn btn-outline dark submit-loading"><i class="fa fa-check"></i> Update</button>
+            </div>
+        </form>
+        <!-- END FORM-->
+    </div>
+</div>

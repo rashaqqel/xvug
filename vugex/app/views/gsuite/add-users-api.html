@@ -1,0 +1,53 @@
+<div class="portlet light bordered">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="icon-equalizer font-dark"></i>
+            <span class="caption-subject font-dark uppercase">Add Users to Account : {echo $account['account_name']}</span>
+        </div>
+    </div>
+    <div class="portlet-body form">
+        <form id="g-api-form" action="#" class="horizontal-form validate" method="POST">
+			<input type="hidden" id="account-id" name="account-id" value="{echo $account['id']}"/>
+			<input type="hidden" id="account-name" name="account-name" value="{echo $account['account_name']}"/>
+			<div class="form-body">
+                <div class="row">
+					<div class="col-md-3">
+						<div class="form-group">
+							<label class="control-label">Account</label>
+							<select class="form-control bs-select" title="Select Profile ..." disabled>
+								<option value="{echo $account['id']}" selected>{echo $account['account_name']}</option>
+							</select>
+						</div>
+					</div>
+					<div class="col-md-3">
+						<div class="form-group">
+							<label class="control-label">Domain</label>
+							<select id="domains" class="form-control bs-select" title="Select Domain Name ..." name="domains" data-live-search="true" data-actions-box="true" data-live-search="true">
+								{if(isset($domainList) && count($domainList)>0)}
+									{foreach $row in $domainList}
+										<option value="{echo $row}">{echo $row}</option>
+									{/foreach}
+								{/if}
+							</select>
+						</div>
+					</div>
+					<div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Nombre of Users to create</label>
+                            <input type="text" id="nb-users" name="nb-users" class="form-control" placeholder="Enter Nombre of Users to create" value="10">
+                        </div>
+                    </div>
+					<div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Admin Users (eg: admin@yourdomain.com)</label>
+                            <input type="text" id="admin-users" name="admin-users" class="form-control" placeholder="Enter Admin of Users" value="{echo $account['admin_users']}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+			<div class="form-actions right">
+                <a href="javascript:;" class="btn btn-outline dark create-gsuite-users"><i class="fa fa-plus"></i> Create | Execute</a>
+            </div>
+        </form>
+    </div>
+</div>

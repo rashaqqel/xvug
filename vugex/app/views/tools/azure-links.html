@@ -1,0 +1,100 @@
+<div class="portlet light bordered">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="icon-list font-dark"></i>
+            <span class="caption-subject font-dark uppercase">Create Azure Storage Links</span>
+        </div>
+    </div>
+    <div class="portlet-body form">
+        <form id="azure-storage-form" action="{echo $app['base_url']}/tools/azure-links.html" class="horizontal-form" method="POST" enctype="multipart/form-data">
+            <div class="form-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label full-width">
+                                Affiliate Networks
+                                <a class="pull-right tooltips bs-deselect-all" data-container="body" data-placement="top" data-original-title="Clear Selections"  href="javascript:;" style="margin-left: 15px;margin-right: 5px;color :#525e64;"><i class="fa fa-remove"></i></a>
+                                <a class="pull-right tooltips bs-search-all" data-container="body" data-placement="top" data-original-title="Multi Search Selections"  href="javascript:;" style="margin-left: 15px;margin-right: 5px;color :#525e64;"><i class="fa fa-search"></i></a>
+                            </label>
+                            <select id="affiliate-networks" name="affiliate-network-id" class="form-control bs-select" title="Select Affiliate Network ..." data-live-search="true">
+                                {if(isset($affiliateNetworks) && count($affiliateNetworks)>0)}
+                                    {foreach $affiliateNetwork in $affiliateNetworks}                         
+                                        <option value="{echo $affiliateNetwork['id']}">{echo $affiliateNetwork['name']}</option>
+                                    {/foreach}
+                                {/if}
+                            </select> 
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label full-width">Offers</label>
+                            <select id="offers" name="offer-id" class="form-control bs-select" title="Select Offer ..." data-live-search="true">  
+                            </select> 
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Domain</label>
+                            <input type="text" class="form-control"  name="domain" data-required="true" data-validation-message="Domain is Required !" placeholder="Enter Domain">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Container Name</label>
+                            <input type="text" class="form-control"  name="container-name" data-required="true" data-validation-message="Container Name is Required !"  placeholder="Enter Container Name">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Redirect File Name</label>
+                            <input type="text" class="form-control"  name="redirect-file-name" data-required="true" data-validation-message="Redirect File Name is Required !"  placeholder="Enter Redirect File Name">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <h4 class="caption">Images</h4>
+                        <div class="form-group mt-repeater">
+                            <div data-repeater-list="images">
+                                <div data-repeater-item class="mt-repeater-item">
+                                    <div class="row mt-repeater-row">
+                                        <div class="col-md-11">
+                                            <div class="form-group">
+                                                <label class="control-label">Image File</label>
+                                                <br/>
+                                                <div class="fileinput fileinput-new" data-provides="fileinput">
+                                                    <span class="btn btn-outline dark btn-file">
+                                                        <span class="fileinput-new"> Select Image File </span>
+                                                        <span class="fileinput-exists"> Change </span>
+                                                        <input type="file" name="image"> 
+                                                    </span>
+                                                    <span class="fileinput-filename"> </span> &nbsp;
+                                                    <a href="javascript:;" class="close fileinput-exists" data-dismiss="fileinput"> </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <a href="javascript:;" data-repeater-delete class="btn btn-outline btn-danger mt-repeater-delete pull-right"><i class="fa fa-close"></i></a>
+                                        </div> 
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="javascript:;" data-repeater-create class="btn btn-outline btn-info mt-repeater-add"><i class="fa fa-plus"></i> Add Image</a>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="form-group">
+                            <label class="control-label">Results</label>
+                            <textarea id="log-result" class="form-control" style="height: 500px !important;background: #333;color: #fff;font-family: monospace" spellcheck="false">{echo $results}</textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions right">
+                    <button type="submit" class="btn btn-outline dark submit-loading"><i class="fa fa-globe"></i> Create Link</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

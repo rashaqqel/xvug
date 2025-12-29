@@ -1,0 +1,25 @@
+<div class="portlet light bordered">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="icon-equalizer font-dark"></i>
+            <span class="caption-subject font-dark uppercase">Manage Whitelist Ips</span>
+        </div>
+    </div>
+    <div class="portlet-body form">
+        <form id="logs-form" action="{echo $app['base_url']}/data-lists/white-list.html" class="horizontal-form" method="POST">
+            <div class="form-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">IPs List</label>
+                            <textarea id="ips-list" name="ips-list" class="form-control" style="height: 600px!important" wrap="off">{echo $ipsList}</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-actions right">
+                <button type="submit" class="btn btn-outline dark submit-loading"><i class="fa fa-check"></i> Update</button>
+            </div>
+        </form>
+    </div>
+</div>

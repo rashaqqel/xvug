@@ -1,0 +1,40 @@
+<div class="portlet light bordered">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="icon-equalizer font-dark"></i>
+            <span class="caption-subject font-dark uppercase">Add New Users to Account : {echo $account['account_name']}</span>
+        </div>
+		<div class="actions">
+            <a href="{echo $app['base_url']}/gsuite/edit/{echo $account['id']}.html" class="btn btn-outline dark"><i class="fa fa-desktop"></i> Retour To Account List</a>
+        </div>
+    </div>
+    <div class="portlet-body form">
+        <form id="g-api-form" action="{echo $app['base_url']}/gsuite/users/save.html" class="horizontal-form validate" method="POST">
+			<input type="hidden" name="account-id" value="{echo $account['id']}"/>
+			<input type="hidden" name="account-name" value="{echo $account['account_name']}"/>
+			<div class="form-body">
+                <div class="row">
+					<div class="col-md-3">
+						<div class="form-group">
+							<label class="control-label">Account</label>
+							<select class="form-control bs-select" title="Select Profile ..." disabled>
+								<option value="{echo $account['id']}" selected>{echo $account['account_name']}</option>
+							</select>
+						</div>
+					</div>
+                </div>
+				<div class="row">
+					<div class="col-md-4">
+						<div class="form-group">
+							<label class="control-label">Users List ( Separated by lines | user1@mydomain.com)</label>
+							<textarea id="users-list" name="users-list" class="form-control" rows="20" data-required="true" data-validation-message="Users is Required !"></textarea>
+						</div>
+					</div>
+				</div>
+            </div>
+			<div class="form-actions right">
+				<button type="submit" class="btn grey-mint submit-loading"><i class="fa fa-check"></i> Save</button>
+			</div>
+        </form>
+    </div>
+</div>

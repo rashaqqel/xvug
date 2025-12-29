@@ -1,0 +1,91 @@
+<div class="portlet light bordered">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="icon-list font-dark"></i>
+            <span class="caption-subject font-dark uppercase">DKIM Reseter</span>
+        </div>
+    </div>
+    <div class="portlet-body form">
+        <div class="form-body">
+            <div class="row">
+                <div class="col-md-11">
+                    <div class="form-group">
+                        <label class="control-label">MTA Servers</label>
+                        <select id="dkim-servers-reset" class="form-control bs-select" multiple data-actions-box="true" data-live-search="true" title="Select Servers ..." >
+                            {if(isset($servers) && count($servers) > 0)}
+                                {foreach $row in $servers}
+                                    <option value="{echo $row['id']}">{echo '(' . $row['provider_name'] . ') ' .  $row['name']}</option>
+                                {/foreach}
+                            {/if}
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <a href="javascript:;" class="btn btn-outline red reset-dkims" style="margin-top: 21px;"><i class="fa fa-close"></i> Reset DKIM</a>
+                </div>
+            </div>
+         </div>
+    </div>
+</div>
+<div class="portlet light bordered">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="icon-list font-dark"></i>
+            <span class="caption-subject font-dark uppercase">DKIM Generator</span>
+        </div>
+    </div>
+    <div class="portlet-body form">
+        <div class="form-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="row mapping-container" style="min-height: 450px;">
+                        <div class="col-md-12 mapping-item first">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label class="control-label">Selector</label>
+                                        <input class="form-control dkim-selector" type="text" placeholder="Enter Selector" data-index="0" value="mail">
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+                                    <div class="form-group">
+                                        <label class="control-label">MTA Servers</label>
+                                        <select class="form-control bs-select dkim-servers" multiple data-actions-box="true" data-live-search="true" title="Select Servers ..." data-index="0">
+                                            {if(isset($servers) && count($servers) > 0)}
+                                                {foreach $row in $servers}
+                                                    <option value="{echo $row['id']}">{echo '(' . $row['provider_name'] . ') ' .  $row['name']}</option>
+                                                {/foreach}
+                                            {/if}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+                                    <div class="form-group">
+                                        <label class="control-label">Hostname</label>
+                                        <input class="form-control dkim-host" type="text" placeholder="Enter Hostname" data-index="0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <a href="javascript:;" class="btn btn-outline blue-madison mapping-add" style="margin-bottom: 20px;" data-template="PGRpdiBjbGFzcz0iY29sLW1kLTEyIG1hcHBpbmctaXRlbSI+CiAgICA8ZGl2IGNsYXNzPSJyb3ciPgogICAgICAgIDxkaXYgY2xhc3M9ImNvbC1tZC0yIj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0iZm9ybS1ncm91cCI+CiAgICAgICAgICAgICAgICA8bGFiZWwgY2xhc3M9ImNvbnRyb2wtbGFiZWwiPlNlbGVjdG9yPC9sYWJlbD4KICAgICAgICAgICAgICAgIDxpbnB1dCBjbGFzcz0iZm9ybS1jb250cm9sIGRraW0tc2VsZWN0b3IiIHR5cGU9InRleHQiIHBsYWNlaG9sZGVyPSJFbnRlciBTZWxlY3RvciIgZGF0YS1pbmRleD0iMCIgdmFsdWU9Im1haWwiPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJjb2wtbWQtNSI+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9ImZvcm0tZ3JvdXAiPgogICAgICAgICAgICAgICAgPGxhYmVsIGNsYXNzPSJjb250cm9sLWxhYmVsIj5NVEEgU2VydmVyczwvbGFiZWw+CiAgICAgICAgICAgICAgICA8c2VsZWN0IGNsYXNzPSJmb3JtLWNvbnRyb2wgYnMtc2VsZWN0IGRraW0tc2VydmVycyIgbXVsdGlwbGUgZGF0YS1hY3Rpb25zLWJveD0idHJ1ZSIgZGF0YS1saXZlLXNlYXJjaD0idHJ1ZSIgdGl0bGU9IlNlbGVjdCBTZXJ2ZXJzIC4uLiIgZGF0YS1pbmRleD0iMCI+CiAgICAgICAgICAgICAgICA8L3NlbGVjdD4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICAgICAgPGRpdiBjbGFzcz0iY29sLW1kLTQiPgogICAgICAgICAgICA8ZGl2IGNsYXNzPSJmb3JtLWdyb3VwIj4KICAgICAgICAgICAgICAgIDxsYWJlbCBjbGFzcz0iY29udHJvbC1sYWJlbCI+SG9zdG5hbWU8L2xhYmVsPgogICAgICAgICAgICAgICAgPGlucHV0IGNsYXNzPSJmb3JtLWNvbnRyb2wgZGtpbS1ob3N0IiB0eXBlPSJ0ZXh0IiBwbGFjZWhvbGRlcj0iRW50ZXIgSG9zdG5hbWUiIGRhdGEtaW5kZXg9IjAiPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICA8L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJjb2wtbWQtMSI+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9ImZvcm0tZ3JvdXAiPgogICAgICAgICAgICAgICAgPGxhYmVsIGNsYXNzPSJjb250cm9sLWxhYmVsIj4mbmJzcDs8L2xhYmVsPjxici8+CiAgICAgICAgICAgICAgICA8YSBocmVmPSJqYXZhc2NyaXB0OjsiIGNsYXNzPSJidG4gcmVkIG1hcHBpbmctcmVtb3ZlIHB1bGwtcmlnaHQiPjxpIGNsYXNzPSJmYSBmYS1jbG9zZSI+PC9pPjwvYT4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9kaXY+CiAgICA8L2Rpdj4KPC9kaXY+">
+                        <i class="fa fa-plus"></i> Add Mapping
+                    </a>
+                    <a href="javascript:;" class="btn btn-outline red mapping-delete-all pull-right" style="margin-bottom: 20px;">
+                        <i class="fa fa-close"></i> Reset Mappings
+                    </a>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <label class="control-label">Results</label>
+                        <textarea id="dkim-log" class="form-control" style="padding: 13px;height:500px;background: #999 !important;color:#111;font-family: monospace;border: 1px #ccc solid;overflow: scroll" wrap="off" readonly></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="form-actions right">
+                <a href="javascript:;" class="btn btn-outline dark generate-dkims"><i class="fa fa-check"></i> Generate DKIM</a>
+            </div>
+         </div>
+    </div>
+</div>

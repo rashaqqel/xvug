@@ -1,0 +1,46 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption">
+                    <i class="icon-list font-dark"></i>
+                    <span class="caption-subject font-dark uppercase">Change Instances Domains</span>
+                </div>
+            </div>
+            <div class="portlet-body form">
+                <form id="pmta-config-form" action="#" class="horizontal-form" method="POST">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label full-width">
+                                        Instances
+                                        <a class="pull-right tooltips bs-search-all" data-container="body" data-placement="top" data-original-title="Multi Search Selections"  href="javascript:;" style="margin-left: 15px;margin-right: 5px;color :#525e64;"><i class="fa fa-search"></i></a>
+                                        <a class="pull-right tooltips bs-deselect-all" data-container="body" data-placement="top" data-original-title="Clear Selections"  href="javascript:;" style="margin-left: 15px;margin-right: 5px;color :#525e64;"><i class="fa fa-remove"></i></a>
+                                    </label>
+                                    <select id="instances" class="form-control bs-select" data-live-search="true" data-actions-box="true" data-live-search="true" multiple title="Select Instances ...">
+                                        {if(isset($instances) && count($instances)>0)}
+                                            {foreach $row in $instances}
+                                                <option value="{echo $row['id']}">{echo '( ' . $row['account_name'] . ' ) ' . $row['name']}</option>
+                                            {/foreach}
+                                        {/if}
+                                    </select> 
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label full-width"> Domains ( Seperated by lines )</label>
+                                    <textarea id="domains" class="form-control" style="height: 250px!important"></textarea>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    <div class="form-actions right">
+                        <a href="javascript:;" class="btn btn-outline dark azure-domains-change"><i class="fa fa-recycle"></i> Change Domains</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

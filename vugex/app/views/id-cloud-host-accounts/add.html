@@ -1,0 +1,72 @@
+<div class="portlet light bordered">
+    <div class="portlet-title">
+        <div class="caption">
+            <i class="icon-list font-dark"></i>
+            <span class="caption-subject font-dark uppercase">Add New Id Cloud Host Account</span>
+        </div>
+    </div>
+    <div class="portlet-body form">
+        <form id="idcloudhost-accounts-form" action="{echo $app['base_url']}/id-cloud-host-accounts/save.html" class="horizontal-form validate" method="POST">
+            <div class="form-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Account Name</label>
+                            <input type="text" name="idcloud-host-name" class="form-control" data-required="true" data-validation-message="Account Name is Required !" placeholder="Enter Account Name">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Account Status</label>
+                            <select class="form-control bs-select" title="Select a Status ..." name="idcloud-host-status">
+                                <option value="Activated" selected >Activated</option>
+                                <option value="Inactivated">Inactivated</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Billing Account Id</label>
+                            <input type="text" name="idcloud-host-billing-id" class="form-control" data-required="true" data-validation-message="IdCloud Host Billing Account Id is Required !" placeholder="Enter Billing Account Id">
+                        </div>
+                    </div>
+					<div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Api Key</label>
+                            <input type="text" name="idcloud-host-api-key" class="form-control" data-required="true" data-validation-message="IdCloud Host Api Key is Required !" placeholder="Enter Api Key">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">Proxy IP</label>
+                            <input type="text" name="idcloud-host-proxy-ip" class="form-control" placeholder="Enter Proxy IP (Optional)">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">Proxy Port</label>
+                            <input type="text" name="idcloud-host-proxy-port" class="form-control input-number" placeholder="Enter Proxy Port (Optional)">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Proxy Username</label>
+                            <input type="text" name="idcloud-host-proxy-username" class="form-control" placeholder="Enter Proxy Username (Optional)">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Proxy Password</label>
+                            <input type="text" name="idcloud-host-proxy-password" class="form-control" placeholder="Enter Proxy Password (Optional)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-actions right">
+                <a href="javascript:;" class="btn btn-outline dark check-before-submit data-validate" data-columns="name" data-input-ids="idcloud-host-name" data-model="IdCloudHostAccount" data-row-id="0" data-package="Clouds"><i class="fa fa-check"></i> Save</a>
+            </div>
+        </form>
+    </div>
+</div>
